@@ -1,0 +1,9 @@
+node_modules/
+.token
+uploads/
+# worlds you make or keep only on your PC
+splats/worlds.json
+splats/*-500k.spz
+splats/nyankichi*
+splats/w[0-9]*
+splats/*-thumb.webp

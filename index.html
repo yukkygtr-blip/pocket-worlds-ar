@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Splat AR</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #111; color: #fff; font-family: system-ui, sans-serif; overflow: hidden; }
+  canvas { display: block; touch-action: none; }
+  #overlay { position: fixed; inset: 0; pointer-events: none; touch-action: none; }
+  #overlay.ar { pointer-events: auto; }
+  #msg { position: absolute; top: 16px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,.55);
+         padding: 8px 14px; border-radius: 18px; font-size: 15px; white-space: nowrap; pointer-events: none; }
+  #bar { position: absolute; bottom: 24px; left: 0; right: 0; display: flex; justify-content: center; gap: 10px;
+         flex-wrap: wrap; pointer-events: auto; padding: 0 12px; }
+  button, label.btn { background: rgba(255,255,255,.92); color: #111; border: 0; border-radius: 22px;
+         padding: 12px 18px; font-size: 16px; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: .4; }
+  select { background: rgba(255,255,255,.92); color: #111; border: 0; border-radius: 22px; padding: 12px 14px; font-size: 16px; font-weight: 600; }
+  button.primary { background: #ff7a3d; color: #fff; }
+  #adjust { position: absolute; bottom: 86px; left: 50%; transform: translateX(-50%); display: grid;
+         grid-template-columns: auto 150px auto; gap: 2px 8px; align-items: center; background: rgba(0,0,0,.55);
+         padding: 6px 14px; border-radius: 16px; pointer-events: auto; font-size: 13px; }
+  #adjust button { padding: 4px 10px; font-size: 12px; grid-column: 1 / -1; justify-self: center; }
+  #create { position: absolute; left: 12px; right: 12px; top: 60px; max-width: 460px; margin: 0 auto; background: rgba(20,20,24,.94);
+         border-radius: 16px; padding: 14px; pointer-events: auto; display: flex; flex-direction: column; gap: 10px; }
+  #create textarea { font-size: 16px; border-radius: 10px; border: 0; padding: 10px; min-height: 70px; resize: vertical; }
+  #create .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  #photoPrev { max-height: 120px; max-width: 100%; border-radius: 8px; align-self: flex-start; }
+  #jobMsg { font-size: 14px; color: #ffd9c4; min-height: 1em; }
+  input[type=file] { display: none; }
+  .hidden { display: none !important; }
+</style>
+<script type="importmap">
+{ "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/",
+    "@sparkjsdev/spark": "https://cdn.jsdelivr.net/npm/@sparkjsdev/spark@2.4.0/dist/spark.module.js"
+} }
+</script>
+</head>
+<body>
+<div id="overlay">
+  <div id="msg">読み込み中…</div>
+  <div id="adjust" class="hidden">
+    大きさ <input id="radius" type="range" min="0.5" max="8" step="0.1" value="2.4"> <span id="radiusVal"></span>
+    前後 <input id="fwd" type="range" min="-8" max="8" step="0.1" value="0"> <span></span>
+    高さ <input id="up" type="range" min="-4" max="4" step="0.05" value="0"> <span></span>
+    <button id="adjReset">位置を元に戻す</button>
+  </div>
+  <div id="create" class="hidden">
+    <b>新しい景色を作る</b>
+    <textarea id="prompt" placeholder="例：夜の森にホタルが舞う小さな泉（日本語でOK・音声入力も使えます）"></textarea>
+    <div class="row">
+      <label class="btn">写真を選ぶ／撮る<input id="photo" type="file" accept="image/*"></label>
+      <span style="font-size:13px;opacity:.8">写真だけ・文字だけでもOK</span>
+    </div>
+    <img id="photoPrev" class="hidden" alt="">
+    <div class="row"><button id="send" class="primary">作る（数分）</button><button id="createClose">閉じる</button></div>
+    <div id="jobMsg"></div>
+  </div>
+  <div id="bar">
+    <button id="arBtn" class="primary" disabled>ARで見る</button>
+    <button id="growBtn" class="hidden">広げる</button>
+    <button id="resetBtn" class="hidden">置き直す</button>
+    <select id="world"></select>
+    <button id="createBtn" class="hidden">＋作る</button>
+    <label class="btn" id="fileLbl">別のSplat<input id="file" type="file" accept=".spz,.ply,.splat,.ksplat,.sog,.zip"></label>
+    <button id="exitBtn" class="hidden">終了</button>
+  </div>
+</div>
+<script type="module" src="./main.js?v=11"></script>
+</body>
+</html>
