@@ -1,20 +1,29 @@
 # Pocket Worlds AR
 
-**スマホのARで、動く3Dの世界と一緒に過ごせる。**
-床をタップすると、粒が渦を巻いて集まり、小さな世界が組み上がります。滝は流れつづけ、縁の葉は風にゆれます。
-ピンチで広げれば、部屋いっぱいの大きさに。
+**文字や写真から好きな3Dの世界を作って、スマホのARで一緒に過ごせる。しかも、その世界は動く。**
 
-*Phone AR for living, moving 3D worlds. Tap the floor: particles swirl in and assemble a little world, its waterfall keeps falling and its edges flutter in the wind. Pinch to grow it to life size.*
+「癒されるかわいいゼリーネコが甘えてる様子」と書くだけで、数分後には3Dのゼリーネコが部屋の床にいます。
+スマホで撮った写真からも、その場所の3Dの世界が作れます。置いた世界は粒が渦を巻いて組み上がり、滝は流れ、縁の葉は風にゆれます。
 
-![粒が渦を巻いて世界が組み上がり、滝が流れ出す](docs/assemble.gif)
+*Describe any world in words, or snap a photo, and a few minutes later it is standing on your floor in phone AR — and it moves: particles swirl in to assemble it, waterfalls flow, edges flutter.*
 
-**▶ デモ（Android の Chrome で開く）: https://yukkygtr-blip.github.io/pocket-worlds-ar/**
+![文字で頼むと、数分で3Dの世界ができる](docs/create-flow.jpg)
 
-| 流れる滝 | ゼリーネコ |
-|---|---|
-| ![夕焼けの滝](docs/waterfall.jpg) | ![ゼリーネコ](docs/jelly-cat.jpg) |
+## 好きな世界を、スマホから作る
+
+AR画面の「＋作る」を押して、作りたい世界をお願いするだけです。
+
+- **文字で**：「夜の森にホタルが舞う小さな泉」のように日本語で書くだけ（音声入力も使えます）。Gemini が英語の指示文に整えます。
+- **写真で**：スマホで撮った写真や手持ちの画像から、その場所の3Dの世界を作ります。
+- **数分でARに**：[World Labs](https://www.worldlabs.ai/) の Marble が3Dの世界（Gaussian Splat）を生成し、完成すると自動でメニューに追加され、その場で組み上がります。
+- **位置は自動で合わせる**：主役が泡の中央に来るように自動で配置します。ずれていたら「大きさ・前後・高さ」のスライダーで直せます（世界ごとに記憶されます）。
+
+作る機能は、自分のPCでサーバーを動かして使います（[自分のPCで動かす](#自分のpcで動かす世界を作る機能つき)）。
+すでにある `.spz` などのSplatファイルなら、デモページの「別のSplat」からそのまま読み込んでARで見られます。
 
 ## 止まった3Dではなく、動く世界
+
+![粒が渦を巻いて世界が組み上がり、滝が流れ出す](docs/assemble.gif)
 
 Gaussian Splat（写真のようにリアルな3Dの点群）は、ふつうは置物のように止まっています。
 Pocket Worlds AR は、何十万個もの粒の一つ一つをスマホのGPUで毎フレーム動かして、世界に命を吹き込みます。
@@ -23,19 +32,20 @@ Pocket Worlds AR は、何十万個もの粒の一つ一つをスマホのGPUで
 - **流れる水**：滝の粒が上から下へ流れ続け、しぶきが横に散ります。斜めに落ちる滝にも合わせられます。
 - **ゆれる縁**：丸く切り抜いた世界の縁が、木の葉のように少しずつゆれ続けます。
 
-どれも元の3Dデータには手を加えず、表示するときに粒を動かしているだけです。どの世界にも組み上がりとゆらぎが付きます。
+自分で作った世界にも、組み上がりとゆらぎが自動で付きます。
 
-## 新しい世界を、スマホから作る
+| 流れる滝 | ゼリーネコ |
+|---|---|
+| ![夕焼けの滝](docs/waterfall.jpg) | ![ゼリーネコ](docs/jelly-cat.jpg) |
 
-自分のPCでサーバーを動かすと、AR画面の「＋作る」から新しい世界を作れます。
+## デモ
 
-- **文字で**：「夜の森にホタルが舞う小さな泉」のように日本語で書くだけ（音声入力も使えます）。Gemini が英語の指示文に整えます。
-- **写真で**：スマホで撮った写真や手持ちの画像から、その場所の3Dの世界を作ります。
+**▶ https://yukkygtr-blip.github.io/pocket-worlds-ar/** （Android の Chrome で開く）
 
-[World Labs](https://www.worldlabs.ai/) の Marble で生成し、数分でメニューに追加されます。完成すると、その場で組み上がります。
-位置がずれていたら「大きさ・前後・高さ」のスライダーで直せます（世界ごとに記憶されます）。
+見本の世界（夕焼けの滝・ゼリーネコ・雲の上の浮島）をARで試せます。
+生成には World Labs のクレジットがかかるため、デモページでは「＋作る」は使えません。
 
-## 使い方（デモ）
+## ARでの見方
 
 1. Android の Chrome でデモのURLを開く（ARCore 対応端末が必要）
 2. 「ARで見る」→ スマホをゆっくり動かして床を探す
